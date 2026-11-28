@@ -4,6 +4,9 @@ All notable changes to `masilia/editorial-toolbox` are documented here. The form
 
 ## [Unreleased]
 
+### Changed
+- **Breaking:** Ibexa 4.6 is no longer supported. The package requires PHP `>=8.3`, `ibexa/admin-ui` and `ibexa/core` `^5.0`, and Symfony `^7.4` (it was PHP `^8.1`, Ibexa `^4.6 || ^5.0`, Symfony `^5.4 || ^6.4 || ^7.0`). A project on Ibexa 4.6 stays on `0.4.x`; see [UPGRADE.md](UPGRADE.md).
+
 ## [0.4.3] - 2026-11-20
 
 ### Fixed

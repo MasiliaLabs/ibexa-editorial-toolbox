@@ -11,7 +11,7 @@ use Throwable;
 /**
  * Where the blocks of a page are made: in a folder that is a child of that page, named after it ("About Blocks"), found by the
  * remote id of the page and "_blocks" (so renaming the page changes nothing) and made when it is missing. Blocks that exist
- * elsewhere are not moved: pages made before keep theirs where they are. Compatible with Ibexa 4.6 and 5.0.
+ * elsewhere are not moved: pages made before keep theirs where they are.
  *
  * The same rules as masilia/ibexa-blocks (Masilia\IbexaBlocks\Content\BlocksFolder), written again here so that this package
  * needs none of the others.

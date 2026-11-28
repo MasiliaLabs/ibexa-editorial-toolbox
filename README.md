@@ -12,7 +12,7 @@ In-context editing for the front office of an Ibexa site: an edit toolbar, a blo
 
 ## What it is
 
-A floating **edit toolbar** and a **block sidebar** that logged-in editors see on the public site of an Ibexa project, to edit what they are looking at without going to the back office first — plus the small JSON API behind them. It works with Ibexa 4.6 and 5.0.
+A floating **edit toolbar** and a **block sidebar** that logged-in editors see on the public site of an Ibexa project, to edit what they are looking at without going to the back office first — plus the small JSON API behind them. It works with Ibexa 5.0.
 
 ## Features
 
@@ -24,8 +24,8 @@ A floating **edit toolbar** and a **block sidebar** that logged-in editors see o
 
 ## Requirements
 
-- PHP 8.1 or later
-- Ibexa 4.6 and 5.0 (Symfony 5.4, 6.4 or 7)
+- PHP 8.3 or later
+- Ibexa 5.0 (Symfony 7.4)
 
 Works better with (optional):
 
@@ -158,7 +158,8 @@ Restart the agent (or reload its skills) to pick it up. Update the copy after `c
 
 | Package version | PHP | Ibexa |
 | --- | --- | --- |
-| `0.3.x` | 8.1+ | 4.6 and 5.0 |
+| `0.5.x` | 8.3+ | 5.0 |
+| `0.4.x` | 8.1+ | 4.6 and 5.0 |
 
 ## Download
 
