@@ -5,6 +5,9 @@ All notable changes to `masilia/editorial-toolbox` are documented here. The form
 ## [Unreleased]
 
 ### Changed
+- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency). The two remarks that stay are explained in `phpstan.neon.dist` (a view whose documented type is wrong in Ibexa, and the optional `ibexa/automated-translation`).
+- A request to add a block takes `contentTypeIdentifier` as a non-empty string and `contentId` as a positive integer; anything else answers 400, as before for the empty values.
+- Removing a block whose content has no main location no longer fails: the relation is removed and there is nothing to trash.
 - **Breaking:** Ibexa 4.6 is no longer supported. The package requires PHP `>=8.3`, `ibexa/admin-ui` and `ibexa/core` `^5.0`, and Symfony `^7.4` (it was PHP `^8.1`, Ibexa `^4.6 || ^5.0`, Symfony `^5.4 || ^6.4 || ^7.0`). A project on Ibexa 4.6 stays on `0.4.x`; see [UPGRADE.md](UPGRADE.md).
 
 ## [0.4.3] - 2026-11-20

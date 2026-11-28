@@ -49,7 +49,7 @@ class PageBlocksController
 
         $data = $this->decode($request);
         $contentTypeIdentifier = $data['contentTypeIdentifier'] ?? null;
-        if (!$contentTypeIdentifier) {
+        if (!\is_string($contentTypeIdentifier) || $contentTypeIdentifier === '') {
             return new JsonResponse(['error' => 'contentTypeIdentifier is required'], Response::HTTP_BAD_REQUEST);
         }
 
@@ -86,12 +86,13 @@ class PageBlocksController
         }
 
         $data = $this->decode($request);
-        if (empty($data['contentId'])) {
+        $contentId = (int) ($data['contentId'] ?? 0);
+        if ($contentId <= 0) {
             return new JsonResponse(['error' => 'contentId is required'], Response::HTTP_BAD_REQUEST);
         }
 
         $position = isset($data['position']) ? (int) $data['position'] : null;
-        $this->pageBlocks->addRelation($locationId, (int) $data['contentId'], $position);
+        $this->pageBlocks->addRelation($locationId, $contentId, $position);
 
         return new JsonResponse(['success' => true]);
     }

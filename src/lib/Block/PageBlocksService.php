@@ -94,7 +94,10 @@ class PageBlocksService implements PageBlocksServiceInterface
         );
 
         $block = $this->contentService->loadContent($blockContentId);
-        $this->trashService->trash($this->locationService->loadLocation($block->contentInfo->mainLocationId));
+        $blockLocationId = $block->contentInfo->mainLocationId;
+        if ($blockLocationId !== null) {
+            $this->trashService->trash($this->locationService->loadLocation($blockLocationId));
+        }
 
         $this->eventDispatcher->dispatch(new BlockRemovedEvent($locationId, $blockContentId));
     }
@@ -161,7 +164,7 @@ class PageBlocksService implements PageBlocksServiceInterface
     {
         $value = $content->getFieldValue($this->blocksField());
 
-        return array_map('intval', $value->destinationContentIds ?? []);
+        return $value instanceof RelationListValue ? array_map('intval', $value->destinationContentIds) : [];
     }
 
     private function blocksField(): string

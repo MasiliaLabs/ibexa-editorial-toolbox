@@ -27,7 +27,7 @@ class TranslationOptionsService implements TranslationOptionsServiceInterface
         $available = array_map(fn (string $code): array => $this->describe($code), array_values($codes));
 
         // The language the content was written in is the natural source; else the first one it has.
-        $default = \in_array($contentInfo->mainLanguageCode, $codes, true) ? $contentInfo->mainLanguageCode : (string) ($codes[0] ?? '');
+        $default = \in_array($contentInfo->mainLanguageCode, $codes, true) ? $contentInfo->mainLanguageCode : ($codes[0] ?? '');
 
         return new TranslationOptions(
             $this->describe($targetLanguage),
