@@ -99,10 +99,9 @@ final class AdminMetaBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider displayedLanguages
-     *
      * @param string[] $availableLanguages
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('displayedLanguages')]
     public function testTheLanguageIsTheOneTheContentIsDisplayedIn(array $availableLanguages, string $expected): void
     {
         // The siteaccess languages are ['fre-FR', 'eng-GB'], see builder().

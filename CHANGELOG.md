@@ -5,6 +5,9 @@ All notable changes to `masilia/editorial-toolbox` are documented here. The form
 ## [Unreleased]
 
 ### Changed
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+
+### Changed
 - PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency). The two remarks that stay are explained in `phpstan.neon.dist` (a view whose documented type is wrong in Ibexa, and the optional `ibexa/automated-translation`).
 - A request to add a block takes `contentTypeIdentifier` as a non-empty string and `contentId` as a positive integer; anything else answers 400, as before for the empty values.
 - Removing a block whose content has no main location no longer fails: the relation is removed and there is nothing to trash.

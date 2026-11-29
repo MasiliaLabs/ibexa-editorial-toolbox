@@ -25,13 +25,14 @@ use Masilia\Contracts\EditorialToolbox\Event\BlocksReorderedEvent;
 use Masilia\EditorialToolbox\Block\PageBlocksService;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class PageBlocksServiceTest extends TestCase
 {
-    private const LOCATION_ID = 62;
-    private const PAGE_ID = 10;
+    private const int LOCATION_ID = 62;
+    private const int PAGE_ID = 10;
 
     private ContentService&MockObject $contentService;
     private LocationService&MockObject $locationService;
@@ -67,7 +68,7 @@ final class PageBlocksServiceTest extends TestCase
 
         $this->service = new PageBlocksService(
             $this->contentService,
-            $this->createMock(ContentTypeService::class),
+            $this->createStub(ContentTypeService::class),
             $this->locationService,
             $this->trashService,
             $config,
@@ -139,11 +140,11 @@ final class PageBlocksServiceTest extends TestCase
     {
         $draft = $this->pageContent([3, 4, 5]);
         $this->contentService->method('createContentDraft')->willReturn($draft);
-        $this->contentService->method('publishVersion')->willThrowException(new \RuntimeException('boom'));
+        $this->contentService->method('publishVersion')->willThrowException(new RuntimeException('boom'));
 
         $this->contentService->expects(self::once())->method('deleteVersion')->with($draft->versionInfo);
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $this->service->addRelation(self::LOCATION_ID, 9);
     }
 
@@ -151,10 +152,10 @@ final class PageBlocksServiceTest extends TestCase
     {
         $service = new PageBlocksService(
             $contentService = $this->createMock(ContentService::class),
-            $this->createMock(ContentTypeService::class),
+            $this->createStub(ContentTypeService::class),
             $this->locationService,
             $this->trashService,
-            $this->createMock(ConfigResolverInterface::class),
+            $this->createStub(ConfigResolverInterface::class),
             $this->dispatcher,
         );
 

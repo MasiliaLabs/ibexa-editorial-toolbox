@@ -4,31 +4,33 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\EditorialToolbox\Translation;
 
+use InvalidArgumentException;
+
 /**
  * What the editor decided to do about a missing translation.
  */
-final class TranslationRequest
+final readonly class TranslationRequest
 {
     /** A new, empty translation. */
-    public const BLANK = 'blank';
+    public const string BLANK = 'blank';
     /** A new translation pre-filled with the text of another language (what Ibexa's own "translate" does). */
-    public const COPY = 'copy';
+    public const string COPY = 'copy';
     /** A new translation pre-filled by a translation provider (Ibexa automated translation). */
-    public const PROVIDER = 'provider';
+    public const string PROVIDER = 'provider';
 
-    public const MODES = [self::BLANK, self::COPY, self::PROVIDER];
+    public const array MODES = [self::BLANK, self::COPY, self::PROVIDER];
 
     public function __construct(
-        public readonly string $mode,
-        public readonly ?string $fromLanguage = null,
-        public readonly ?string $provider = null,
+        public string $mode,
+        public ?string $fromLanguage = null,
+        public ?string $provider = null,
     ) {
         if (!\in_array($mode, self::MODES, true)) {
-            throw new \InvalidArgumentException(sprintf('Unknown translation mode "%s", expected one of: %s.', $mode, implode(', ', self::MODES)));
+            throw new InvalidArgumentException(sprintf('Unknown translation mode "%s", expected one of: %s.', $mode, implode(', ', self::MODES)));
         }
 
         if ($mode === self::PROVIDER && ($provider === null || $provider === '')) {
-            throw new \InvalidArgumentException('The "provider" translation mode needs a provider.');
+            throw new InvalidArgumentException('The "provider" translation mode needs a provider.');
         }
     }
 

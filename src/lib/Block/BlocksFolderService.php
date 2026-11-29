@@ -54,7 +54,7 @@ class BlocksFolderService
             return null;
         }
 
-        $remoteId = $pageInfo->remoteId . self::REMOTE_ID_SUFFIX;
+        $remoteId = $pageInfo->remoteId.self::REMOTE_ID_SUFFIX;
         try {
             $existing = $contents->loadContentInfoByRemoteId($remoteId)->mainLocationId;
             if ($existing !== null) {
@@ -75,20 +75,20 @@ class BlocksFolderService
         $struct->setField('name', self::name($pageInfo->name, $suffix), $languageCode);
         $published = $contents->publishVersion($contents->createContent($struct, [$locations->newLocationCreateStruct($page->id)])->getVersionInfo());
 
-        return $published->contentInfo->mainLocationId === null ? null : $published->contentInfo->mainLocationId;
+        return $published->contentInfo->mainLocationId ?? null;
     }
 
     public static function name(string $pageName, string $suffix): string
     {
         $pageName = trim($pageName);
 
-        return $pageName === '' ? $suffix : $pageName . ' ' . $suffix;
+        return $pageName === '' ? $suffix : $pageName.' '.$suffix;
     }
 
     public static function nameMatches(string $folderName, string $suffix): bool
     {
         $folderName = trim($folderName);
 
-        return strcasecmp($folderName, $suffix) === 0 || str_ends_with(strtolower($folderName), ' ' . strtolower($suffix));
+        return strcasecmp($folderName, $suffix) === 0 || str_ends_with(strtolower($folderName), ' '.strtolower($suffix));
     }
 }

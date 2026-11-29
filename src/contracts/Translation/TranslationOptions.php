@@ -8,18 +8,18 @@ namespace Masilia\Contracts\EditorialToolbox\Translation;
  * What can be done about the missing translation of a content: the languages it already has (to copy from) and the
  * providers able to translate into the missing one.
  */
-final class TranslationOptions
+final readonly class TranslationOptions
 {
     /**
-     * @param array{code: string, name: string}                   $target
-     * @param array<int, array{code: string, name: string}>       $availableLanguages
-     * @param TranslationProvider[]                               $providers
+     * @param array{code: string, name: string}             $target
+     * @param array<int, array{code: string, name: string}> $availableLanguages
+     * @param TranslationProvider[]                         $providers
      */
     public function __construct(
-        public readonly array $target,
-        public readonly array $availableLanguages,
-        public readonly string $defaultSource,
-        public readonly array $providers,
+        public array $target,
+        public array $availableLanguages,
+        public string $defaultSource,
+        public array $providers,
     ) {
     }
 

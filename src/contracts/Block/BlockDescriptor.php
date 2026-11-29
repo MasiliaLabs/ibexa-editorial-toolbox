@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\EditorialToolbox\Block;
 
-final class BlockDescriptor
+final readonly class BlockDescriptor
 {
     public function __construct(
-        public readonly int $id,
-        public readonly string $name,
-        public readonly string $contentTypeIdentifier,
-        public readonly string $contentTypeName,
-        public readonly bool $enabled,
+        public int $id,
+        public string $name,
+        public string $contentTypeIdentifier,
+        public string $contentTypeName,
+        public bool $enabled,
     ) {
     }
 

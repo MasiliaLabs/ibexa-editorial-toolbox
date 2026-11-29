@@ -52,7 +52,7 @@ final class CsrfValidationListenerTest extends TestCase
         $request = Request::create('/x', $method, server: $token !== null ? ['HTTP_X_CSRF_TOKEN' => $token] : []);
         $request->attributes->set('_route', $route);
 
-        $event = new RequestEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
+        $event = new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
         $listener->onRequest($event);
 
         return $event;

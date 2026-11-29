@@ -9,10 +9,12 @@ use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
+use InvalidArgumentException;
 use Masilia\Contracts\EditorialToolbox\Draft\InContextDraftManagerInterface;
 use Masilia\Contracts\EditorialToolbox\Exception\TranslationMissingException;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationRequest;
+use Throwable;
 
 class InContextDraftManager implements InContextDraftManagerInterface
 {
@@ -74,7 +76,7 @@ class InContextDraftManager implements InContextDraftManagerInterface
 
         $from = $request->fromLanguage ?? $contentInfo->mainLanguageCode;
         if (!\in_array($from, $published->languageCodes, true)) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidArgumentException(sprintf(
                 'Content %d has no "%s" translation to copy from (it exists in: %s).',
                 $contentInfo->id,
                 $from,
@@ -111,7 +113,7 @@ class InContextDraftManager implements InContextDraftManagerInterface
             }
 
             $this->contentService->updateContent($draft->versionInfo, $struct);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->deleteQuietly($draft->versionInfo);
 
             throw $e;
@@ -136,7 +138,7 @@ class InContextDraftManager implements InContextDraftManagerInterface
     {
         try {
             $this->contentService->deleteVersion($draft);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             // keep the original failure
         }
     }

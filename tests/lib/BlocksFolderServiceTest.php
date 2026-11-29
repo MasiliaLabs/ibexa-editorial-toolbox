@@ -6,14 +6,15 @@ namespace Masilia\Tests\EditorialToolbox\Lib;
 
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
-use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
-use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\Core\Repository\Values\Content\LocationList;
+use Ibexa\Core\Base\Exceptions\NotFoundException;
+use Ibexa\Core\Repository\Values\Content\Location;
 use Masilia\EditorialToolbox\Block\BlocksFolderService;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 final class BlocksFolderServiceTest extends TestCase
 {
@@ -45,7 +46,7 @@ final class BlocksFolderServiceTest extends TestCase
     {
         $contents = $this->createStub(ContentService::class);
         $contents->method('loadContentInfoByRemoteId')->willThrowException(new NotFoundException('content', 'x'));
-        $contents->method('newContentCreateStruct')->willThrowException(new \RuntimeException('no right to create a folder'));
+        $contents->method('newContentCreateStruct')->willThrowException(new RuntimeException('no right to create a folder'));
 
         $this->assertSame(10, (new BlocksFolderService($this->repository(true, $contents)))->targetFor(10, 'eng-GB', 'Blocks', 'folder'));
     }

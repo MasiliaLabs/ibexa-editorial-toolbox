@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\EditorialToolbox\Translation;
 
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
+use LogicException;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 
 /**
@@ -19,6 +20,6 @@ class NullTranslationProvider implements TranslationProviderInterface
 
     public function translateFields(Content $source, string $fromLanguage, string $toLanguage, string $providerId): array
     {
-        throw new \LogicException('No translation provider is available.');
+        throw new LogicException('No translation provider is available.');
     }
 }

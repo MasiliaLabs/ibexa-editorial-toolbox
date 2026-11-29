@@ -12,6 +12,8 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
 use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
+use InvalidArgumentException;
+use LogicException;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProvider;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationRequest;
@@ -22,13 +24,12 @@ use PHPUnit\Framework\TestCase;
 final class TranslationTest extends TestCase
 {
     /**
-     * @dataProvider invalidRequests
-     *
      * @param array<string, mixed> $data
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidRequests')]
     public function testARequestMustBeComplete(array $data): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         TranslationRequest::fromArray($data);
     }
@@ -86,8 +87,8 @@ final class TranslationTest extends TestCase
 
         self::assertSame([], $adapter->providers('eng-GB', 'fre-FR'));
 
-        $this->expectException(\LogicException::class);
-        $adapter->translateFields($this->createMock(\Ibexa\Contracts\Core\Repository\Values\Content\Content::class), 'eng-GB', 'fre-FR', 'deepl');
+        $this->expectException(LogicException::class);
+        $adapter->translateFields($this->createStub(\Ibexa\Contracts\Core\Repository\Values\Content\Content::class), 'eng-GB', 'fre-FR', 'deepl');
     }
 
     public function testOnlyConfiguredProvidersThatSupportBothLanguagesAreOffered(): void
