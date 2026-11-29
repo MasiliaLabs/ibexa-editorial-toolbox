@@ -11,6 +11,7 @@ use Masilia\Contracts\EditorialToolbox\Meta\AdminMetaBuilderInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
+/** @internal */
 class AdminMetaBuilder implements AdminMetaBuilderInterface
 {
     public function __construct(

@@ -14,6 +14,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * Ibexa hardcodes the "content on the fly" edit template, and a bundle cannot override a template that
  * another bundle ships. Swap the template of the view instead, before Ibexa renders it, so the form
  * can talk to the toolbar hosting the iframe (publish / cancel / fullscreen messages).
+ *
+ * @internal
  */
 class ContentOnTheFlyEditTemplateListener implements EventSubscriberInterface
 {

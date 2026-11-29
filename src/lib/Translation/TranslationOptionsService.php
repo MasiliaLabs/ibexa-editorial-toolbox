@@ -11,6 +11,7 @@ use Masilia\Contracts\EditorialToolbox\Translation\TranslationOptions;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationOptionsServiceInterface;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 
+/** @internal */
 class TranslationOptionsService implements TranslationOptionsServiceInterface
 {
     public function __construct(

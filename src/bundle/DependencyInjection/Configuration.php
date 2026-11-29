@@ -7,6 +7,7 @@ namespace Masilia\Bundle\EditorialToolbox\DependencyInjection;
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\SiteAccessAware;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 
+/** @internal */
 class Configuration extends SiteAccessAware\Configuration
 {
     public function getConfigTreeBuilder(): TreeBuilder

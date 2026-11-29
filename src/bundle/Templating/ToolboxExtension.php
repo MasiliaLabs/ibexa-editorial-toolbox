@@ -13,6 +13,8 @@ use Twig\TwigFunction;
 /**
  * `{{ masilia_editorial_toolbox() }}` renders the mount point of the toolbar, carrying everything the
  * JavaScript needs (API URL templates, labels) so the front-end has no hardcoded URLs.
+ *
+ * @internal
  */
 class ToolboxExtension extends AbstractExtension
 {

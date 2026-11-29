@@ -9,6 +9,7 @@ use Masilia\Contracts\EditorialToolbox\Translation\TranslationOptionsServiceInte
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
+/** @internal */
 class TranslationController
 {
     public function __construct(

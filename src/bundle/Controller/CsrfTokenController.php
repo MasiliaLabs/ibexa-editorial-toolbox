@@ -14,6 +14,8 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
  * Hands the toolbar its CSRF token. It is served by a dedicated no-store endpoint instead of being printed in the
  * page, because pages are HTTP-cached per user *context*, not per session: an embedded token would be wrong
  * for every other editor that receives the cached copy.
+ *
+ * @internal
  */
 class CsrfTokenController
 {

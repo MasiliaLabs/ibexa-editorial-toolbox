@@ -10,6 +10,8 @@ use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 
 /**
  * Used when no translation provider is installed or configured: the editor is only offered a blank or a copied translation.
+ *
+ * @internal
  */
 class NullTranslationProvider implements TranslationProviderInterface
 {

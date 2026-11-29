@@ -15,6 +15,8 @@ use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 /**
  * Adapter for ibexa/automated-translation. Its services are optional (the package is not installed everywhere): without them
  * no provider is offered. Only providers that are configured and support both languages are listed, as in Ibexa's own form.
+ *
+ * @internal
  */
 class AutomatedTranslationProvider implements TranslationProviderInterface
 {

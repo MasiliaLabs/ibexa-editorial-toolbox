@@ -16,6 +16,7 @@ use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationRequest;
 use Throwable;
 
+/** @internal */
 class InContextDraftManager implements InContextDraftManagerInterface
 {
     public function __construct(
