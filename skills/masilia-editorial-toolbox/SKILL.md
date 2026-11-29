@@ -1,11 +1,11 @@
 ---
 name: masilia-editorial-toolbox
-description: Install, configure and debug masilia/editorial-toolbox, the in-context editing toolbar and block sidebar that logged-in editors see on the public site of an Ibexa 4.6 or 5 project (edit modal, add/link/reorder/remove blocks, discard drafts, translation-aware). Use whenever the user wants editors to edit from the front office, the toolbar or sidebar does not show, `masilia_editorial_toolbox()`/`masilia_editorial_attrs()` in Twig, the admin-toolbar.js Encore entry, blocks_field or admin_siteaccess settings, or mentions masilia/editorial-toolbox, even without the package name.
+description: Install, configure and debug masilia/editorial-toolbox, the in-context editing toolbar and block sidebar that logged-in editors see on the public site of an Ibexa 5 project (edit modal, add/link/reorder/remove blocks, discard drafts, translation-aware). Use whenever the user wants editors to edit from the front office, the toolbar or sidebar does not show, `masilia_editorial_toolbox()`/`masilia_editorial_attrs()` in Twig, the admin-toolbar.js Encore entry, blocks_field or admin_siteaccess settings, or mentions masilia/editorial-toolbox, even without the package name.
 ---
 
 # masilia/editorial-toolbox
 
-A floating **edit toolbar** and a **block sidebar** for logged-in editors on the public site, plus the small JSON API behind them (routes under `/admin/api`). Works with Ibexa 4.6 and 5.0. Visitors see nothing.
+A floating **edit toolbar** and a **block sidebar** for logged-in editors on the public site, plus the small JSON API behind them (routes under `/admin/api`). Works with Ibexa 5.0 (version `0.4.x` is the last one for Ibexa 4.6). Visitors see nothing.
 
 ## Install
 1. `composer require masilia/editorial-toolbox`; enable `Masilia\Bundle\EditorialToolbox\MasiliaEditorialToolboxBundle`.

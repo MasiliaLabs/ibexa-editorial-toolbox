@@ -25,24 +25,31 @@
         "security": "https://github.com/MasiliaLabs/ibexa-editorial-toolbox/security/policy"
     },
     "type": "symfony-bundle",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
+        }
+    ],
     "require": {
-        "php": "^8.1",
-        "ibexa/admin-ui": "^4.6 || ^5.0",
-        "ibexa/core": "^4.6 || ^5.0",
-        "symfony/config": "^5.4 || ^6.4 || ^7.0",
-        "symfony/dependency-injection": "^5.4 || ^6.4 || ^7.0",
-        "symfony/event-dispatcher": "^5.4 || ^6.4 || ^7.0",
-        "symfony/framework-bundle": "^5.4 || ^6.4 || ^7.0",
-        "symfony/http-foundation": "^5.4 || ^6.4 || ^7.0",
-        "symfony/http-kernel": "^5.4 || ^6.4 || ^7.0",
-        "symfony/routing": "^5.4 || ^6.4 || ^7.0",
-        "symfony/security-csrf": "^5.4 || ^6.4 || ^7.0",
-        "symfony/translation-contracts": "^2.5 || ^3.0",
+        "php": ">=8.3",
+        "ibexa/admin-ui": "^5.0",
+        "ibexa/core": "^5.0",
+        "symfony/config": "^7.4",
+        "symfony/dependency-injection": "^7.4",
+        "symfony/event-dispatcher": "^7.4",
+        "symfony/framework-bundle": "^7.4",
+        "symfony/http-foundation": "^7.4",
+        "symfony/http-kernel": "^7.4",
+        "symfony/routing": "^7.4",
+        "symfony/security-csrf": "^7.4",
+        "symfony/translation-contracts": "^3.0",
         "twig/twig": "^3.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.0",
-        "phpstan/phpstan": "^1.10 || ^2.0"
+        "masilia/ibexa-dev-tools": "^0.1",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
     },
     "autoload": {
         "psr-4": {

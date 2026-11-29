@@ -1,16 +1,20 @@
+includes:
+    - vendor/masilia/ibexa-dev-tools/config/phpstan.neon
+
 parameters:
-    level: 5
     paths:
         - src
-    reportUnmatchedIgnoredErrors: true
     ignoreErrors:
         # ContentView::getContent() is documented to return a Content, but its property is untyped: the view that the in-context editor renders
-        # after a publish has none, and the call returns null (a test covers it).
+        # after a publish has none, and the call returns null (a test covers it). Older versions of Ibexa type it differently: no error there.
         -
-            message: '#Instanceof between .*Content and .*Content will always evaluate to true#'
+            identifier: instanceof.alwaysTrue
             path: src/bundle/EventListener/AdminMetaViewListener.php
+            reportUnmatched: false
         # ibexa/automated-translation is optional (a commercial Ibexa package, not installed everywhere): the adapter takes its services
-        # as nullable and offers no provider without them.
+        # as nullable and offers no provider without them. When the package is installed there is no error.
         -
+            identifier: class.notFound
             message: '#Ibexa\\AutomatedTranslation\\(ClientProvider|Translator)#'
             path: src/lib/Translation/AutomatedTranslationProvider.php
+            reportUnmatched: false

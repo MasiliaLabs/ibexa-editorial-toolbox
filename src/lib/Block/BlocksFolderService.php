@@ -11,7 +11,7 @@ use Throwable;
 /**
  * Where the blocks of a page are made: in a folder that is a child of that page, named after it ("About Blocks"), found by the
  * remote id of the page and "_blocks" (so renaming the page changes nothing) and made when it is missing. Blocks that exist
- * elsewhere are not moved: pages made before keep theirs where they are. Compatible with Ibexa 4.6 and 5.0.
+ * elsewhere are not moved: pages made before keep theirs where they are.
  *
  * The same rules as masilia/ibexa-blocks (Masilia\IbexaBlocks\Content\BlocksFolder), written again here so that this package
  * needs none of the others.
@@ -58,24 +58,24 @@ class BlocksFolderService
         try {
             $existing = $contents->loadContentInfoByRemoteId($remoteId)->mainLocationId;
             if ($existing !== null) {
-                return (int) $existing;
+                return $existing;
             }
         } catch (NotFoundException) {
         }
 
         // A folder somebody made by hand, named like one.
         foreach ($locations->loadLocationChildren($page, 0, 100)->locations as $child) {
-            if ($types->loadContentType($child->contentInfo->contentTypeId)->identifier === $folderType && self::nameMatches((string) $child->contentInfo->name, $suffix)) {
-                return (int) $child->id;
+            if ($types->loadContentType($child->contentInfo->contentTypeId)->identifier === $folderType && self::nameMatches($child->contentInfo->name, $suffix)) {
+                return $child->id;
             }
         }
 
         $struct = $contents->newContentCreateStruct($types->loadContentTypeByIdentifier($folderType), $languageCode);
         $struct->remoteId = $remoteId;
-        $struct->setField('name', self::name((string) $pageInfo->name, $suffix), $languageCode);
+        $struct->setField('name', self::name($pageInfo->name, $suffix), $languageCode);
         $published = $contents->publishVersion($contents->createContent($struct, [$locations->newLocationCreateStruct($page->id)])->getVersionInfo());
 
-        return $published->contentInfo->mainLocationId === null ? null : (int) $published->contentInfo->mainLocationId;
+        return $published->contentInfo->mainLocationId === null ? null : $published->contentInfo->mainLocationId;
     }
 
     public static function name(string $pageName, string $suffix): string
