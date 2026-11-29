@@ -22,6 +22,7 @@ use Masilia\Contracts\EditorialToolbox\Event\BlocksReorderedEvent;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 
+/** @internal */
 class PageBlocksService implements PageBlocksServiceInterface
 {
     public function __construct(

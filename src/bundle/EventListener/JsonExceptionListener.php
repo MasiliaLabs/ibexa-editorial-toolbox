@@ -18,6 +18,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
  * Turns exceptions thrown by the toolbox API routes into JSON error responses.
+ *
+ * @internal
  */
 class JsonExceptionListener implements EventSubscriberInterface
 {

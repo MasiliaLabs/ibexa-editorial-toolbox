@@ -13,6 +13,8 @@ use Twig\Environment;
 /**
  * After a content-on-the-fly create/edit publish, answer with a page that tells the parent window
  * (the front-end toolbar hosting the iframe) that the work is done.
+ *
+ * @internal
  */
 class ContentOnTheFlyResponseListener implements EventSubscriberInterface
 {

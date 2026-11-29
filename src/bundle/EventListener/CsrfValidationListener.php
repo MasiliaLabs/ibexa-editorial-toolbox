@@ -14,6 +14,8 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /**
  * Requires a valid `X-CSRF-Token` header on every state-changing request to a toolbox route.
+ *
+ * @internal
  */
 class CsrfValidationListener implements EventSubscriberInterface
 {

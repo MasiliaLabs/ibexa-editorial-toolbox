@@ -14,6 +14,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
  * Exposes the `admin_meta` template parameter to users who are allowed to edit content.
+ *
+ * @internal
  */
 class AdminMetaViewListener implements EventSubscriberInterface
 {

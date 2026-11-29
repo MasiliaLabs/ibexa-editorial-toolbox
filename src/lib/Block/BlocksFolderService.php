@@ -15,6 +15,8 @@ use Throwable;
  *
  * The same rules as masilia/ibexa-blocks (Masilia\IbexaBlocks\Content\BlocksFolder), written again here so that this package
  * needs none of the others.
+ *
+ * @internal
  */
 class BlocksFolderService
 {
