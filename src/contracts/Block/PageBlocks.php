@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\EditorialToolbox\Block;
 
-final class PageBlocks
+final readonly class PageBlocks
 {
     /**
      * @param array<int, array{identifier: string, name: string}> $allowedContentTypes
-     * @param BlockDescriptor[] $blocks
+     * @param BlockDescriptor[]                                   $blocks
      */
     public function __construct(
-        public readonly array $allowedContentTypes,
-        public readonly array $blocks,
+        public array $allowedContentTypes,
+        public array $blocks,
     ) {
     }
 

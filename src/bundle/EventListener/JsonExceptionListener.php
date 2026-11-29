@@ -7,6 +7,8 @@ namespace Masilia\Bundle\EditorialToolbox\EventListener;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException as IbexaInvalidArgumentException;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
+use InvalidArgumentException;
+use JsonException;
 use Masilia\Contracts\EditorialToolbox\Exception\TranslationMissingException;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -49,8 +51,8 @@ class JsonExceptionListener implements EventSubscriberInterface
             $exception instanceof UnauthorizedException => Response::HTTP_FORBIDDEN,
             $exception instanceof NotFoundException => Response::HTTP_NOT_FOUND,
             $exception instanceof IbexaInvalidArgumentException,
-            $exception instanceof \InvalidArgumentException,
-            $exception instanceof \JsonException => Response::HTTP_BAD_REQUEST,
+            $exception instanceof InvalidArgumentException,
+            $exception instanceof JsonException => Response::HTTP_BAD_REQUEST,
             default => Response::HTTP_INTERNAL_SERVER_ERROR,
         };
 

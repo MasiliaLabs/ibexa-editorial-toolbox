@@ -18,16 +18,18 @@ use Ibexa\Core\Repository\Values\Content\ContentUpdateStruct;
 use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
+use InvalidArgumentException;
 use Masilia\Contracts\EditorialToolbox\Exception\TranslationMissingException;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationRequest;
 use Masilia\EditorialToolbox\Draft\InContextDraftManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 final class InContextDraftManagerTest extends TestCase
 {
-    private const ME = 14;
+    private const int ME = 14;
 
     private ContentService&MockObject $contentService;
     private TranslationProviderInterface&MockObject $provider;
@@ -42,7 +44,7 @@ final class InContextDraftManagerTest extends TestCase
         $this->contentService->method('newContentUpdateStruct')->willReturnCallback(static fn () => new ContentUpdateStruct());
 
         $permissionResolver = $this->createMock(PermissionResolver::class);
-        $permissionResolver->method('getCurrentUserReference')->willReturn(new class(self::ME) implements UserReference {
+        $permissionResolver->method('getCurrentUserReference')->willReturn(new readonly class(self::ME) implements UserReference {
             public function __construct(private int $id)
             {
             }
@@ -57,7 +59,7 @@ final class InContextDraftManagerTest extends TestCase
 
         $this->manager = new InContextDraftManager(
             $this->contentService,
-            $this->createMock(LanguageService::class),
+            $this->createStub(LanguageService::class),
             $permissionResolver,
             $this->provider,
         );
@@ -177,11 +179,11 @@ final class InContextDraftManagerTest extends TestCase
         $this->publishedIn(['eng-GB']);
         $this->contentService->method('loadVersions')->willReturn([]);
         $this->contentService->method('loadContent')->willReturn($this->source());
-        $this->provider->method('translateFields')->willThrowException(new \RuntimeException('quota exceeded'));
+        $this->provider->method('translateFields')->willThrowException(new RuntimeException('quota exceeded'));
 
         $this->contentService->expects(self::never())->method('createContentDraft');
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $this->manager->getOrCreateDraft(62, 'fre-FR', new TranslationRequest(TranslationRequest::PROVIDER, 'eng-GB', 'deepl'));
     }
 
@@ -193,11 +195,11 @@ final class InContextDraftManagerTest extends TestCase
 
         $draft = new CoreContent(['versionInfo' => $this->draft(11, self::ME, 'eng-GB')]);
         $this->contentService->method('createContentDraft')->willReturn($draft);
-        $this->contentService->method('updateContent')->willThrowException(new \RuntimeException('validation failed'));
+        $this->contentService->method('updateContent')->willThrowException(new RuntimeException('validation failed'));
 
         $this->contentService->expects(self::once())->method('deleteVersion')->with($draft->versionInfo);
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $this->manager->getOrCreateDraft(62, 'fre-FR', new TranslationRequest(TranslationRequest::COPY));
     }
 
@@ -207,7 +209,7 @@ final class InContextDraftManagerTest extends TestCase
         $this->contentService->method('loadVersions')->willReturn([]);
         $this->contentService->expects(self::never())->method('createContentDraft');
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessageMatches('/no "ger-DE" translation to copy from.*exists in: eng-GB/');
 
         $this->manager->getOrCreateDraft(62, 'fre-FR', new TranslationRequest(TranslationRequest::COPY, 'ger-DE'));

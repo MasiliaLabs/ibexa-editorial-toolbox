@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\EditorialToolbox\Exception;
 
+use RuntimeException;
+
 /**
  * The content has no translation in the requested language and nobody said what to do about it. The API turns this into a
  * "409 translation_missing" answer so the toolbar can ask the editor.
  */
-final class TranslationMissingException extends \RuntimeException
+final class TranslationMissingException extends RuntimeException
 {
     /**
      * @param string[] $availableLanguages

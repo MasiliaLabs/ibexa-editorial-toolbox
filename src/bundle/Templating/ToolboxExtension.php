@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\EditorialToolbox\Templating;
 
+use JsonException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
@@ -16,9 +17,9 @@ use Twig\TwigFunction;
 class ToolboxExtension extends AbstractExtension
 {
     // Numeric sentinels (routes require \d+) swapped for {placeholders} in the generated URLs.
-    private const LOCATION = 987654301;
-    private const CONTENT = 987654302;
-    private const BLOCK = 987654303;
+    private const int LOCATION = 987654301;
+    private const int CONTENT = 987654302;
+    private const int BLOCK = 987654303;
 
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
@@ -28,8 +29,8 @@ class ToolboxExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('masilia_editorial_toolbox', [$this, 'render'], ['needs_environment' => true, 'is_safe' => ['html']]),
-            new TwigFunction('masilia_editorial_attrs', [$this, 'attributes'], ['needs_context' => true, 'is_safe' => ['html']]),
+            new TwigFunction('masilia_editorial_toolbox', $this->render(...), ['needs_environment' => true, 'is_safe' => ['html']]),
+            new TwigFunction('masilia_editorial_attrs', $this->attributes(...), ['needs_context' => true, 'is_safe' => ['html']]),
         ];
     }
 
@@ -53,11 +54,11 @@ class ToolboxExtension extends AbstractExtension
 
         try {
             $json = json_encode($meta, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        } catch (\JsonException) {
+        } catch (JsonException) {
             return '';
         }
 
-        return ' data-admin="' . htmlspecialchars($json, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"';
+        return ' data-admin="'.htmlspecialchars($json, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"';
     }
 
     public function render(Environment $twig): string

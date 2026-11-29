@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\EditorialToolbox\Translation;
 
+use Exception;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationOptions;
@@ -24,7 +25,7 @@ class TranslationOptionsService implements TranslationOptionsServiceInterface
         $contentInfo = $this->contentService->loadContentInfo($contentId);
         $codes = $this->contentService->loadVersionInfo($contentInfo)->languageCodes;
 
-        $available = array_map(fn (string $code): array => $this->describe($code), array_values($codes));
+        $available = array_map($this->describe(...), array_values($codes));
 
         // The language the content was written in is the natural source; else the first one it has.
         $default = \in_array($contentInfo->mainLanguageCode, $codes, true) ? $contentInfo->mainLanguageCode : ($codes[0] ?? '');
@@ -44,7 +45,7 @@ class TranslationOptionsService implements TranslationOptionsServiceInterface
     {
         try {
             $name = $this->languageService->loadLanguage($code)->name;
-        } catch (\Exception) {
+        } catch (Exception) {
             $name = $code;
         }
 

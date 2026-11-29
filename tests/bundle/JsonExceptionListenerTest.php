@@ -6,19 +6,21 @@ namespace Masilia\Tests\Bundle\EditorialToolbox;
 
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Base\Exceptions\UnauthorizedException;
+use InvalidArgumentException;
+use JsonException;
 use Masilia\Bundle\EditorialToolbox\EventListener\JsonExceptionListener;
 use Masilia\Contracts\EditorialToolbox\Exception\TranslationMissingException;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use Throwable;
 
 final class JsonExceptionListenerTest extends TestCase
 {
-    /**
-     * @dataProvider cases
-     */
-    public function testMapsExceptionsToStatusCodes(\Throwable $exception, int $expectedStatus): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('cases')]
+    public function testMapsExceptionsToStatusCodes(Throwable $exception, int $expectedStatus): void
     {
         $event = $this->event('masilia_editorial_toolbox.blocks.list', $exception);
 
@@ -30,15 +32,15 @@ final class JsonExceptionListenerTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{\Throwable, int}>
+     * @return iterable<string, array{Throwable, int}>
      */
     public static function cases(): iterable
     {
         yield 'not found' => [new NotFoundException('content', 12), 404];
         yield 'unauthorized' => [new UnauthorizedException('content', 'edit'), 403];
-        yield 'bad json' => [new \JsonException('Syntax error'), 400];
-        yield 'invalid argument' => [new \InvalidArgumentException('nope'), 400];
-        yield 'anything else' => [new \RuntimeException('boom'), 500];
+        yield 'bad json' => [new JsonException('Syntax error'), 400];
+        yield 'invalid argument' => [new InvalidArgumentException('nope'), 400];
+        yield 'anything else' => [new RuntimeException('boom'), 500];
     }
 
     public function testAMissingTranslationIsAQuestionForTheToolbarNotAnError(): void
@@ -56,17 +58,17 @@ final class JsonExceptionListenerTest extends TestCase
 
     public function testIgnoresOtherRoutes(): void
     {
-        $event = $this->event('some_other_route', new \RuntimeException('boom'));
+        $event = $this->event('some_other_route', new RuntimeException('boom'));
 
         (new JsonExceptionListener())->onException($event);
 
         self::assertNull($event->getResponse());
     }
 
-    private function event(string $route, \Throwable $exception): ExceptionEvent
+    private function event(string $route, Throwable $exception): ExceptionEvent
     {
         $request = new Request(attributes: ['_route' => $route]);
 
-        return new ExceptionEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST, $exception);
+        return new ExceptionEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST, $exception);
     }
 }

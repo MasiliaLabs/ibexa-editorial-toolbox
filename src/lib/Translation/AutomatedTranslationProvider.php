@@ -8,6 +8,7 @@ use Ibexa\AutomatedTranslation\ClientProvider;
 use Ibexa\AutomatedTranslation\Translator;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface;
+use LogicException;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProvider;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationProviderInterface;
 
@@ -49,7 +50,7 @@ class AutomatedTranslationProvider implements TranslationProviderInterface
     public function translateFields(Content $source, string $fromLanguage, string $toLanguage, string $providerId): array
     {
         if ($this->translator === null) {
-            throw new \LogicException('Ibexa automated translation is not installed.');
+            throw new LogicException('Ibexa automated translation is not installed.');
         }
 
         return $this->translator->getTranslatedFields($fromLanguage, $toLanguage, $providerId, $source);

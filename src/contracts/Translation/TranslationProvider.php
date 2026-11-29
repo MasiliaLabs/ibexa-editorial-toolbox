@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\EditorialToolbox\Translation;
 
-final class TranslationProvider
+final readonly class TranslationProvider
 {
     public function __construct(
-        public readonly string $id,
-        public readonly string $name,
+        public string $id,
+        public string $name,
     ) {
     }
 

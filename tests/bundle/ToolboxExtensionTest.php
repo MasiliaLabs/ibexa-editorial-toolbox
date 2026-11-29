@@ -80,6 +80,6 @@ final class ToolboxExtensionTest extends TestCase
 
     private function extension(): ToolboxExtension
     {
-        return new ToolboxExtension($this->createMock(UrlGeneratorInterface::class));
+        return new ToolboxExtension($this->createStub(UrlGeneratorInterface::class));
     }
 }

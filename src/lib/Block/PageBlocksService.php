@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\EditorialToolbox\Block;
 
+use Exception;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\LocationService;
@@ -19,6 +20,7 @@ use Masilia\Contracts\EditorialToolbox\Event\BlockAddedEvent;
 use Masilia\Contracts\EditorialToolbox\Event\BlockRemovedEvent;
 use Masilia\Contracts\EditorialToolbox\Event\BlocksReorderedEvent;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Throwable;
 
 class PageBlocksService implements PageBlocksServiceInterface
 {
@@ -45,7 +47,7 @@ class PageBlocksService implements PageBlocksServiceInterface
         foreach ($allowedIdentifiers as $identifier) {
             try {
                 $name = $this->contentTypeService->loadContentTypeByIdentifier($identifier)->getName();
-            } catch (\Exception) {
+            } catch (Exception) {
                 $name = $identifier;
             }
             $allowedContentTypes[] = ['identifier' => $identifier, 'name' => $name ?? $identifier];
@@ -55,7 +57,7 @@ class PageBlocksService implements PageBlocksServiceInterface
         foreach ($this->currentBlockIds($content) as $blockId) {
             try {
                 $block = $this->contentService->loadContent($blockId, $languages);
-            } catch (\Exception) {
+            } catch (Exception) {
                 continue; // skip invalid relations
             }
 
@@ -104,7 +106,7 @@ class PageBlocksService implements PageBlocksServiceInterface
 
     public function reorder(int $locationId, array $blockIds): void
     {
-        $requested = array_map('intval', $blockIds);
+        $requested = array_map(intval(...), $blockIds);
 
         $this->updateBlockIds(
             $locationId,
@@ -139,17 +141,17 @@ class PageBlocksService implements PageBlocksServiceInterface
         $draft = $this->contentService->createContentDraft($page->contentInfo);
 
         try {
-            $ids = array_map('intval', $this->currentBlockIds($draft));
+            $ids = array_map(intval(...), $this->currentBlockIds($draft));
 
             $struct = $this->contentService->newContentUpdateStruct();
             $struct->setField($this->blocksField(), new RelationListValue(array_values($mutator($ids))));
 
             $this->contentService->updateContent($draft->versionInfo, $struct);
             $this->contentService->publishVersion($draft->versionInfo);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             try {
                 $this->contentService->deleteVersion($draft->versionInfo);
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 // keep the original failure
             }
 
@@ -164,7 +166,7 @@ class PageBlocksService implements PageBlocksServiceInterface
     {
         $value = $content->getFieldValue($this->blocksField());
 
-        return $value instanceof RelationListValue ? array_map('intval', $value->destinationContentIds) : [];
+        return $value instanceof RelationListValue ? array_map(intval(...), $value->destinationContentIds) : [];
     }
 
     private function blocksField(): string
