@@ -30,7 +30,7 @@ A floating **edit toolbar** and a **block sidebar** that logged-in editors see o
 Works better with (optional):
 
 - [`masilia/ibexa-blocks`](https://github.com/MasiliaLabs/ibexa-blocks) marks pages and blocks for in-context editing
-- [`masilia/ibexa-sites`](https://github.com/MasiliaLabs/ibexa-sites) gives the admin siteaccess of each site
+- [`masilia/ibexa-sites`](https://github.com/MasiliaLabs/ibexa-sites) gives the admin siteaccess of each site (the toolbox asks its `CurrentSite` contract; `ibexa-sites` 1.0 requires this version)
 
 ## Installation
 
@@ -156,9 +156,11 @@ Restart the agent (or reload its skills) to pick it up. Update the copy after `c
 
 ## Compatibility
 
+The version follows [Semantic Versioning](https://semver.org/). What the 1.x keeps: the contracts (`src/contracts`), the configuration, the routes, the Twig functions and the console commands; the classes of `src/lib` and `src/bundle` are `@internal` and may change in any version.
+
 | Package version | PHP | Ibexa |
 | --- | --- | --- |
-| `0.5.x` | 8.3+ | 5.0 |
+| `1.x` | 8.3+ | 5.0 |
 | `0.4.x` | 8.1+ | 4.6 and 5.0 |
 
 ## Download

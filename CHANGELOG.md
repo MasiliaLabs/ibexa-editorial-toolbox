@@ -4,21 +4,19 @@ All notable changes to `masilia/editorial-toolbox` are documented here. The form
 
 ## [Unreleased]
 
-### Changed
-- The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
-- The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
+## [1.0.0] - 2026-12-06
+
+First stable version. What a project can rely on, and what the next 1.x keep: the contracts (`src/contracts`), the configuration (`masilia_editorial_toolbox`), the routes, the Twig functions and the console commands. The classes of `src/lib` and of `src/bundle` are `@internal`. See [UPGRADE.md](UPGRADE.md) to move from 0.4.
 
 ### Changed
-- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): a package uses another through its contracts. `masilia/ibexa-dev-tools` is `^0.2`.
-
-### Changed
-- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
-
-### Changed
-- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency). The two remarks that stay are explained in `phpstan.neon.dist` (a view whose documented type is wrong in Ibexa, and the optional `ibexa/automated-translation`).
+- **Breaking:** Ibexa 4.6 is no longer supported. The package requires PHP `^8.3` (it was `^8.1`, then `>=8.3`, which also allowed PHP 9), `ibexa/admin-ui` and `ibexa/core` `^5.0`, and Symfony `^7.4` (it was Ibexa `^4.6 || ^5.0`, Symfony `^5.4 || ^6.4 || ^7.0`). A project on Ibexa 4.6 stays on `0.4.x`.
+- The admin siteaccess of the editor (the edit and create URLs, the link to the dashboard) is read by the toolbox itself from the registry of the sites when `masilia/ibexa-sites` is installed: the first admin siteaccess of the site of a front siteaccess, and the `admin_siteaccess` setting when there is none (no `ibexa-sites`, an admin siteaccess, a siteaccess that no site holds, a site without admin). Until now `ibexa-sites` answered that setting for the toolbox by itself; from `ibexa-sites` 1.0 it does not any more, and this version is the one that reads it. Nothing changes for a project: the admin siteaccess is the same.
 - A request to add a block takes `contentTypeIdentifier` as a non-empty string and `contentId` as a positive integer; anything else answers 400, as before for the empty values.
+- The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` 1.0 (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), PHPStan runs at level 8 with the strict rules, and it refuses an import of a class of another Masilia package (a package uses another through its contracts). The tools come from Packagist, and the shared workflows (`php.yml`, `release.yml`) are pinned to a tag: the comparison with the previous version (`roave/backward-compatibility-check`) now stops a release that breaks without saying so.
+
+### Fixed
 - Removing a block whose content has no main location no longer fails: the relation is removed and there is nothing to trash.
-- **Breaking:** Ibexa 4.6 is no longer supported. The package requires PHP `>=8.3`, `ibexa/admin-ui` and `ibexa/core` `^5.0`, and Symfony `^7.4` (it was PHP `^8.1`, Ibexa `^4.6 || ^5.0`, Symfony `^5.4 || ^6.4 || ^7.0`). A project on Ibexa 4.6 stays on `0.4.x`; see [UPGRADE.md](UPGRADE.md).
 
 ## [0.4.3] - 2026-11-20
 
@@ -102,7 +100,8 @@ All notable changes to `masilia/editorial-toolbox` are documented here. The form
 
 First release: the in-context edit toolbar and the block sidebar.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-editorial-toolbox/compare/0.4.3...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-editorial-toolbox/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/MasiliaLabs/ibexa-editorial-toolbox/compare/0.4.3...1.0.0
 [0.4.3]: https://github.com/MasiliaLabs/ibexa-editorial-toolbox/compare/0.4.2...0.4.3
 [0.4.2]: https://github.com/MasiliaLabs/ibexa-editorial-toolbox/compare/0.4.1...0.4.2
 [0.4.1]: https://github.com/MasiliaLabs/ibexa-editorial-toolbox/compare/0.4.0...0.4.1
