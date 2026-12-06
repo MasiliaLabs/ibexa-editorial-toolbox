@@ -25,14 +25,8 @@
         "security": "https://github.com/MasiliaLabs/ibexa-editorial-toolbox/security/policy"
     },
     "type": "symfony-bundle",
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
-        }
-    ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "ibexa/admin-ui": "^5.0",
         "ibexa/core": "^5.0",
         "symfony/config": "^7.4",
@@ -47,7 +41,8 @@
         "twig/twig": "^3.0"
     },
     "require-dev": {
-        "masilia/ibexa-dev-tools": "^0.2",
+        "masilia/ibexa-dev-tools": "^1.0",
+        "masilia/ibexa-sites": "^0.4",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
     },
@@ -72,7 +67,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.4.x-dev"
+            "dev-master": "1.0.x-dev"
         }
     },
     "suggest": {
