@@ -7,6 +7,11 @@ services:
     Masilia\EditorialToolbox\:
         resource: '../../../lib/*'
 
+    # The registry of the sites (masilia/ibexa-sites) is optional: without it the admin siteaccess is the admin_siteaccess setting.
+    Masilia\EditorialToolbox\Site\AdminSiteaccess:
+        arguments:
+            $currentSite: '@?Masilia\Contracts\IbexaSites\CurrentSite'
+
     Masilia\Contracts\EditorialToolbox\Meta\AdminMetaBuilderInterface:
         alias: Masilia\EditorialToolbox\Meta\AdminMetaBuilder
         public: true

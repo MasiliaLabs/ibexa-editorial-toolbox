@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Masilia\Bundle\EditorialToolbox\Controller;
 
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Masilia\Contracts\EditorialToolbox\Draft\InContextDraftManagerInterface;
 use Masilia\Contracts\EditorialToolbox\Translation\TranslationRequest;
+use Masilia\EditorialToolbox\Site\AdminSiteaccess;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,7 +19,7 @@ class DraftController
     public function __construct(
         private readonly InContextDraftManagerInterface $draftManager,
         private readonly PermissionResolver $permissionResolver,
-        private readonly ConfigResolverInterface $configResolver,
+        private readonly AdminSiteaccess $adminSiteaccess,
         private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
@@ -49,7 +49,7 @@ class DraftController
             'versionNo' => $versionNo,
             'languageCode' => $languageCode,
             'locationId' => $locationId,
-            'siteaccess' => $this->configResolver->getParameter('admin_siteaccess', 'masilia_editorial_toolbox'),
+            'siteaccess' => $this->adminSiteaccess->name(),
         ], UrlGeneratorInterface::ABSOLUTE_URL);
 
         return new JsonResponse(['editUrl' => $editUrl]);

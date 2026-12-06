@@ -10,6 +10,7 @@ use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Masilia\Contracts\EditorialToolbox\Block\PageBlocksServiceInterface;
 use Masilia\EditorialToolbox\Block\BlocksFolderService;
+use Masilia\EditorialToolbox\Site\AdminSiteaccess;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +27,7 @@ class PageBlocksController
         private readonly ConfigResolverInterface $configResolver,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly BlocksFolderService $blocksFolders,
+        private readonly AdminSiteaccess $adminSiteaccess,
     ) {
     }
 
@@ -69,7 +71,7 @@ class PageBlocksController
             'locationId' => $targetLocationId,
             'languageCode' => $languageCode,
             'contentTypeIdentifier' => $contentTypeIdentifier,
-            'siteaccess' => $this->configResolver->getParameter('admin_siteaccess', 'masilia_editorial_toolbox'),
+            'siteaccess' => $this->adminSiteaccess->name(),
         ], UrlGeneratorInterface::ABSOLUTE_URL);
 
         return new JsonResponse([

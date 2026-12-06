@@ -8,6 +8,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Masilia\Contracts\EditorialToolbox\Event\AdminMetaBuildEvent;
 use Masilia\Contracts\EditorialToolbox\Meta\AdminMetaBuilderInterface;
+use Masilia\EditorialToolbox\Site\AdminSiteaccess;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -18,6 +19,7 @@ class AdminMetaBuilder implements AdminMetaBuilderInterface
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly ConfigResolverInterface $configResolver,
         private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AdminSiteaccess $adminSiteaccess,
     ) {
     }
 
@@ -25,7 +27,7 @@ class AdminMetaBuilder implements AdminMetaBuilderInterface
     {
         $dashboardUrl = $this->urlGenerator->generate(
             'ibexa.dashboard',
-            ['siteaccess' => $this->configResolver->getParameter('admin_siteaccess', 'masilia_editorial_toolbox')],
+            ['siteaccess' => $this->adminSiteaccess->name()],
             UrlGeneratorInterface::ABSOLUTE_URL
         );
 

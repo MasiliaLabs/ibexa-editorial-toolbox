@@ -11,6 +11,7 @@ use Ibexa\Core\Repository\Values\Content\Content as CoreContent;
 use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
 use Masilia\Contracts\EditorialToolbox\Event\AdminMetaBuildEvent;
 use Masilia\EditorialToolbox\Meta\AdminMetaBuilder;
+use Masilia\EditorialToolbox\Site\AdminSiteaccess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -75,7 +76,7 @@ final class AdminMetaBuilderTest extends TestCase
             }
         );
 
-        return new AdminMetaBuilder($urls, $config, $dispatcher);
+        return new AdminMetaBuilder($urls, $config, $dispatcher, new AdminSiteaccess($config));
     }
 
     /**
